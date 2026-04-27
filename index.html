@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zayna's Moana World 🌊</title>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ocean:   #0ea5e9;
+      --deep:    #0369a1;
+      --teal:    #14b8a6;
+      --coral:   #f97316;
+      --gold:    #f59e0b;
+      --sand:    #fef3c7;
+      --white:   #ffffff;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: #0c4a6e;
+      background-image:
+        linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(3,105,161,0.55) 40%, rgba(3,105,161,0.72) 100%),
+        url('moana-bg.jpg');
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
+      min-height: 100vh;
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* ── WAVES ── */
+    .wave-container {
+      position: relative;
+      width: 100%;
+      height: 80px;
+      overflow: hidden;
+      margin-top: -1px;
+    }
+    .wave-container svg { display: block; }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 60px 20px 20px;
+      position: relative;
+    }
+    .hero-title {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      color: var(--gold);
+      text-shadow: 3px 4px 0 #92400e, 0 0 40px rgba(245,158,11,0.5);
+      animation: floatTitle 3s ease-in-out infinite;
+    }
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 3vw, 1.5rem);
+      color: var(--sand);
+      margin-top: 10px;
+      font-weight: 700;
+    }
+    .hero-emoji {
+      font-size: 4rem;
+      display: block;
+      margin-bottom: 10px;
+      animation: spin 6s linear infinite;
+    }
+    @keyframes floatTitle {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(-8px); }
+    }
+    @keyframes spin {
+      0%   { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* ── SECTIONS ── */
+    section {
+      max-width: 960px;
+      margin: 0 auto 50px;
+      padding: 0 20px;
+    }
+    .card {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 30px;
+    }
+    .section-title {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      color: var(--gold);
+      text-shadow: 2px 2px 0 #92400e;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* ── FACTS GRID ── */
+    .facts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .fact-card {
+      background: rgba(255,255,255,0.18);
+      border-radius: 14px;
+      padding: 18px;
+      border-left: 4px solid var(--gold);
+      transition: transform .2s;
+    }
+    .fact-card:hover { transform: translateY(-4px); }
+    .fact-card h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .fact-card p { font-size: 1rem; font-weight: 600; line-height: 1.5; }
+
+    /* ── CHARACTER PILLS ── */
+    .char-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+    .char-card {
+      background: rgba(255,255,255,0.15);
+      border-radius: 16px;
+      padding: 20px 14px;
+      text-align: center;
+      transition: transform .2s, background .2s;
+      cursor: default;
+    }
+    .char-card:hover { transform: scale(1.05); background: rgba(255,255,255,0.25); }
+    .char-card .emoji { font-size: 2.8rem; display: block; margin-bottom: 8px; }
+    .char-card h3 { font-size: 1rem; font-weight: 800; color: var(--gold); }
+    .char-card p  { font-size: 0.85rem; margin-top: 4px; color: var(--sand); }
+
+    /* ── SONGS ── */
+    .songs-list { list-style: none; }
+    .songs-list li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: background .2s;
+    }
+    .songs-list li:hover { background: rgba(255,255,255,0.22); }
+    .songs-list .num {
+      background: var(--gold);
+      color: #92400e;
+      font-weight: 900;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ── VIDEO GRID ── */
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .video-link {
+      display: block;
+      background: rgba(0,0,0,0.35);
+      border-radius: 16px;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--white);
+      border: 2px solid rgba(255,255,255,0.15);
+      transition: transform .2s, border-color .2s;
+    }
+    .video-link:hover { transform: translateY(-5px); border-color: var(--gold); }
+    .video-thumb {
+      width: 100%;
+      aspect-ratio: 16/9;
+      object-fit: cover;
+      display: block;
+      background: var(--deep);
+      font-size: 3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .video-play-icon {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, var(--deep), var(--teal));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+    }
+    .play-btn {
+      width: 64px;
+      height: 64px;
+      background: rgba(255,0,0,0.85);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+    .video-info { padding: 14px 16px; }
+    .video-info h3 { font-size: 0.95rem; font-weight: 800; margin-bottom: 4px; }
+    .video-info p  { font-size: 0.8rem; color: #bae6fd; }
+
+    /* ── LIVE ACTION BANNER ── */
+    .live-banner {
+      background: linear-gradient(135deg, #7c3aed, #db2777, #f97316);
+      border-radius: 20px;
+      padding: 30px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .live-banner::before {
+      content: '✨';
+      position: absolute;
+      font-size: 8rem;
+      opacity: 0.08;
+      top: -10px;
+      left: -10px;
+    }
+    .live-banner h2 {
+      font-family: 'Pacifico', cursive;
+      font-size: clamp(1.6rem, 4vw, 2.4rem);
+      color: #fff;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.3);
+      margin-bottom: 10px;
+    }
+    .release-badge {
+      display: inline-block;
+      background: var(--gold);
+      color: #92400e;
+      font-weight: 900;
+      font-size: 1.1rem;
+      border-radius: 50px;
+      padding: 8px 24px;
+      margin: 14px 0;
+    }
+    .live-cast {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+    .cast-pill {
+      background: rgba(255,255,255,0.2);
+      border-radius: 50px;
+      padding: 6px 18px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+    .trailer-btn {
+      display: inline-block;
+      margin-top: 18px;
+      background: #ff0000;
+      color: white;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 900;
+      font-size: 1rem;
+      text-decoration: none;
+      padding: 12px 28px;
+      border-radius: 50px;
+      transition: transform .2s, background .2s;
+    }
+    .trailer-btn:hover { background: #cc0000; transform: scale(1.05); }
+
+    /* ── FUN FACTS TICKER ── */
+    .ticker-wrap {
+      background: var(--gold);
+      color: #92400e;
+      padding: 10px 0;
+      overflow: hidden;
+      border-radius: 10px;
+      margin-bottom: 40px;
+    }
+    .ticker {
+      display: flex;
+      animation: ticker 28s linear infinite;
+      white-space: nowrap;
+    }
+    .ticker span { padding: 0 40px; font-weight: 800; font-size: 0.95rem; }
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ── QUIZ ── */
+    .quiz-q { margin-bottom: 22px; }
+    .quiz-q p { font-weight: 700; font-size: 1rem; margin-bottom: 10px; }
+    .quiz-options { display: flex; flex-wrap: wrap; gap: 8px; }
+    .quiz-btn {
+      background: rgba(255,255,255,0.15);
+      border: 2px solid rgba(255,255,255,0.3);
+      color: white;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 8px 18px;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: all .15s;
+    }
+    .quiz-btn:hover { background: rgba(255,255,255,0.3); }
+    .quiz-btn.correct { background: #22c55e; border-color: #16a34a; }
+    .quiz-btn.wrong   { background: #ef4444; border-color: #dc2626; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 30px 20px 50px;
+      font-size: 0.9rem;
+      color: #bae6fd;
+    }
+    footer span { color: var(--gold); font-weight: 800; }
+  </style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="hero-emoji">🌊</span>
+  <h1 class="hero-title">Zayna's Moana World</h1>
+  <p class="hero-subtitle">For the girl who knows the ocean calls to her 💙</p>
+</div>
+
+<!-- WAVE DIVIDER -->
+<div class="wave-container">
+  <svg viewBox="0 0 1200 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" width="100%" height="80">
+    <path d="M0,40 C200,80 400,0 600,40 C800,80 1000,0 1200,40 L1200,80 L0,80 Z"
+          fill="rgba(255,255,255,0.08)"/>
+  </svg>
+</div>
+
+<!-- TICKER -->
+<div style="max-width:960px;margin:0 auto 0;padding:0 20px;">
+  <div class="ticker-wrap">
+    <div class="ticker">
+      <span>🌊 Moana means "ocean" in Hawaiian</span>
+      <span>🐓 Hei Hei is based on a real chicken breed</span>
+      <span>🎶 Lin-Manuel Miranda wrote all the songs</span>
+      <span>🪝 Maui is based on a Polynesian demigod</span>
+      <span>🌺 The movie was 6 years in the making</span>
+      <span>🐠 Over 500 animators worked on the film</span>
+      <span>🌊 Moana means "ocean" in Hawaiian</span>
+      <span>🐓 Hei Hei is based on a real chicken breed</span>
+      <span>🎶 Lin-Manuel Miranda wrote all the songs</span>
+      <span>🪝 Maui is based on a Polynesian demigod</span>
+      <span>🌺 The movie was 6 years in the making</span>
+      <span>🐠 Over 500 animators worked on the film</span>
+    </div>
+  </div>
+</div>
+
+<!-- MOANA FACTS -->
+<section>
+  <div class="card">
+    <h2 class="section-title">🌊 Moana Fast Facts</h2>
+    <div class="facts-grid">
+      <div class="fact-card">
+        <h3>Released</h3>
+        <p>November 23, 2016 — Thanksgiving weekend! 🦃</p>
+      </div>
+      <div class="fact-card">
+        <h3>Voice of Moana</h3>
+        <p>Auli'i Cravalho — she was only 14 when cast! 🤩</p>
+      </div>
+      <div class="fact-card">
+        <h3>Voice of Maui</h3>
+        <p>Dwayne "The Rock" Johnson 💪</p>
+      </div>
+      <div class="fact-card">
+        <h3>Setting</h3>
+        <p>Ancient Polynesia, about 3,000 years ago 🌴</p>
+      </div>
+      <div class="fact-card">
+        <h3>Box Office</h3>
+        <p>Over $650 million worldwide! 💰</p>
+      </div>
+      <div class="fact-card">
+        <h3>Songs Written By</h3>
+        <p>Lin-Manuel Miranda (creator of Hamilton!) 🎵</p>
+      </div>
+      <div class="fact-card">
+        <h3>Moana's Canoe</h3>
+        <p>Based on real Polynesian wayfinding canoes called "waka" ⛵</p>
+      </div>
+      <div class="fact-card">
+        <h3>Hei Hei</h3>
+        <p>The silly chicken was almost cut from the movie — glad he wasn't! 🐔</p>
+      </div>
+      <div class="fact-card">
+        <h3>Research Trip</h3>
+        <p>Disney animators spent time in Fiji, Samoa, and Tahiti for inspiration 🌏</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHARACTERS -->
+<section>
+  <div class="card">
+    <h2 class="section-title">🧑‍🤝‍🧑 The Characters</h2>
+    <div class="char-grid">
+      <div class="char-card">
+        <span class="emoji">👩🏽</span>
+        <h3>Moana</h3>
+        <p>Daughter of the chief, chosen by the ocean, total boss 💙</p>
+      </div>
+      <div class="char-card">
+        <span class="emoji">🪝</span>
+        <h3>Maui</h3>
+        <p>Demigod, shapeshifter, hook-wielder, secretly a softie</p>
+      </div>
+      <div class="char-card">
+        <span class="emoji">🌊</span>
+        <h3>Te Fiti</h3>
+        <p>Goddess of nature and creation — her heart was stolen!</p>
+      </div>
+      <div class="char-card">
+        <span class="emoji">🦀</span>
+        <h3>Tamatoa</h3>
+        <p>Giant shiny crab villain deep in Lalotai. So extra ✨</p>
+      </div>
+      <div class="char-card">
+        <span class="emoji">🐓</span>
+        <h3>Hei Hei</h3>
+        <p>The dumbest, most lovable chicken in Disney history 😂</p>
+      </div>
+      <div class="char-card">
+        <span class="emoji">🐷</span>
+        <h3>Pua</h3>
+        <p>Moana's adorable pet pig. He deserved more screen time!</p>
+      </div>
+      <div class="char-card">
+        <span class="emoji">👵🏽</span>
+        <h3>Gramma Tala</h3>
+        <p>Moana's grandma — the original free spirit of Motunui</p>
+      </div>
+      <div class="char-card">
+        <span class="emoji">🌋</span>
+        <h3>Te Kā</h3>
+        <p>The terrifying lava monster with a huge secret twist...</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SONGS -->
+<section>
+  <div class="card">
+    <h2 class="section-title">🎵 The Songs — Ranked</h2>
+    <ul class="songs-list">
+      <li><span class="num">1</span>How Far I'll Go — The iconic anthem of doing your own thing 🌊</li>
+      <li><span class="num">2</span>Shiny — Tamatoa's glam villain song. Absolute banger. 🦀✨</li>
+      <li><span class="num">3</span>You're Welcome — Maui's self-hype song is ridiculously catchy 🎤</li>
+      <li><span class="num">4</span>We Know the Way — Goosebumps every time 😭</li>
+      <li><span class="num">5</span>I Am Moana (Song of the Ancestors) — The most emotional one 💙</li>
+      <li><span class="num">6</span>Where You Are — The Motunui life song at the start 🌴</li>
+    </ul>
+  </div>
+</section>
+
+<!-- LIVE ACTION -->
+<section>
+  <div class="live-banner">
+    <h2>🎬 Live Action Moana!</h2>
+    <p style="font-size:1rem;opacity:0.9;margin-bottom:8px;">The real-people version of Moana is HERE and it looks incredible!</p>
+    <div class="release-badge">🗓️ Released: June 27, 2025 · In Theaters &amp; Disney+</div>
+    <div class="live-cast">
+      <span class="cast-pill">👩🏽 Moana → Catherine Laga'aia</span>
+      <span class="cast-pill">🪝 Maui → Dwayne Johnson</span>
+      <span class="cast-pill">🎬 Director → Thomas Kail</span>
+    </div>
+    <p style="margin-top:16px;font-size:0.9rem;opacity:0.85;max-width:540px;margin-left:auto;margin-right:auto;">
+      Catherine Laga'aia is a young Samoan-New Zealand actress — just like Auli'i Cravalho was
+      young when she got the original role! Dwayne Johnson is BACK as Maui. 💪
+    </p>
+    <br/>
+    <a class="trailer-btn" href="https://www.youtube.com/results?search_query=moana+live+action+2025+official+trailer" target="_blank">
+      ▶ Watch the Trailer on YouTube
+    </a>
+  </div>
+</section>
+
+<!-- MOANA 2 -->
+<section>
+  <div class="card" style="border: 2px solid var(--teal);">
+    <h2 class="section-title">🌊 Moana 2 — The Animated Sequel!</h2>
+    <div class="facts-grid">
+      <div class="fact-card">
+        <h3>Released</h3>
+        <p>November 27, 2024 — Thanksgiving again! 🦃</p>
+      </div>
+      <div class="fact-card">
+        <h3>Voice Cast Returns</h3>
+        <p>Auli'i Cravalho AND Dwayne Johnson both came back! 🙌</p>
+      </div>
+      <div class="fact-card">
+        <h3>New Setting</h3>
+        <p>Moana leads a crew across the ocean to find a lost Polynesian civilization 🗺️</p>
+      </div>
+      <div class="fact-card">
+        <h3>Box Office</h3>
+        <p>Over $1 billion worldwide — a massive hit! 💰💰</p>
+      </div>
+    </div>
+    <a class="trailer-btn" style="display:inline-block;margin-top:16px;text-decoration:none;" href="https://www.youtube.com/results?search_query=moana+2+official+trailer" target="_blank">
+      ▶ Watch Moana 2 Trailer
+    </a>
+  </div>
+</section>
+
+<!-- YOUTUBE VIDEOS -->
+<section>
+  <div class="card">
+    <h2 class="section-title">📺 Watch on YouTube</h2>
+    <div class="video-grid">
+
+      <a class="video-link" href="https://www.youtube.com/results?search_query=moana+how+far+I'll+go+official+video" target="_blank">
+        <div class="video-play-icon">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="video-info">
+          <h3>How Far I'll Go (Official)</h3>
+          <p>The song that gave everyone chills 🌊</p>
+        </div>
+      </a>
+
+      <a class="video-link" href="https://www.youtube.com/results?search_query=moana+you're+welcome+official+video" target="_blank">
+        <div class="video-play-icon" style="background: linear-gradient(135deg, #7c3aed, #0369a1);">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="video-info">
+          <h3>You're Welcome — Maui's Song</h3>
+          <p>You're welcome. You're welcome. 🎤</p>
+        </div>
+      </a>
+
+      <a class="video-link" href="https://www.youtube.com/results?search_query=moana+shiny+song+tamatoa" target="_blank">
+        <div class="video-play-icon" style="background: linear-gradient(135deg, #065f46, #7c3aed);">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="video-info">
+          <h3>Shiny — Tamatoa's Villain Song</h3>
+          <p>The most extra song in Disney history ✨🦀</p>
+        </div>
+      </a>
+
+      <a class="video-link" href="https://www.youtube.com/results?search_query=moana+we+know+the+way+official" target="_blank">
+        <div class="video-play-icon" style="background: linear-gradient(135deg, #0369a1, #0d9488);">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="video-info">
+          <h3>We Know the Way</h3>
+          <p>The most goosebump-inducing song 😭🌊</p>
+        </div>
+      </a>
+
+      <a class="video-link" href="https://www.youtube.com/results?search_query=moana+2016+original+trailer" target="_blank">
+        <div class="video-play-icon" style="background: linear-gradient(135deg, #f97316, #0369a1);">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="video-info">
+          <h3>Original Moana (2016) Trailer</h3>
+          <p>Where it all began 🌴</p>
+        </div>
+      </a>
+
+      <a class="video-link" href="https://www.youtube.com/results?search_query=moana+2+full+trailer+2024" target="_blank">
+        <div class="video-play-icon" style="background: linear-gradient(135deg, #0ea5e9, #f59e0b);">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="video-info">
+          <h3>Moana 2 Official Trailer</h3>
+          <p>A brand new voyage! ⛵💙</p>
+        </div>
+      </a>
+
+      <a class="video-link" href="https://www.youtube.com/results?search_query=moana+live+action+2025+trailer" target="_blank">
+        <div class="video-play-icon" style="background: linear-gradient(135deg, #7c3aed, #db2777);">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="video-info">
+          <h3>Live Action Moana (2025) Trailer</h3>
+          <p>Real people, same magic! 🎬</p>
+        </div>
+      </a>
+
+      <a class="video-link" href="https://www.youtube.com/results?search_query=auliʻi+cravalho+moana+audition" target="_blank">
+        <div class="video-play-icon" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">
+          <div class="play-btn">▶</div>
+        </div>
+        <div class="video-info">
+          <h3>Auli'i Cravalho's Audition Story</h3>
+          <p>How a 14-year-old got the role of a lifetime! 🤩</p>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- FUN QUIZ -->
+<section>
+  <div class="card">
+    <h2 class="section-title">🧠 Moana Trivia Quiz</h2>
+    <p style="margin-bottom:20px;color:var(--sand);">Think you know everything about Moana? Let's find out, Zayna! 🌊</p>
+
+    <div class="quiz-q" id="q1">
+      <p>1. What is the name of the magical island Moana lives on?</p>
+      <div class="quiz-options">
+        <button class="quiz-btn" onclick="answer(this,'wrong')">Lalotai</button>
+        <button class="quiz-btn" onclick="answer(this,'correct')">Motunui</button>
+        <button class="quiz-btn" onclick="answer(this,'wrong')">Te Fiti</button>
+        <button class="quiz-btn" onclick="answer(this,'wrong')">Samoa</button>
+      </div>
+    </div>
+
+    <div class="quiz-q" id="q2">
+      <p>2. What did Maui steal that caused all the trouble?</p>
+      <div class="quiz-options">
+        <button class="quiz-btn" onclick="answer(this,'wrong')">Te Kā's fire</button>
+        <button class="quiz-btn" onclick="answer(this,'wrong')">Tamatoa's shell</button>
+        <button class="quiz-btn" onclick="answer(this,'correct')">Te Fiti's heart</button>
+        <button class="quiz-btn" onclick="answer(this,'wrong')">Moana's canoe</button>
+      </div>
+    </div>
+
+    <div class="quiz-q" id="q3">
+      <p>3. What animal is Tamatoa?</p>
+      <div class="quiz-options">
+        <button class="quiz-btn" onclick="answer(this,'wrong')">Shark</button>
+        <button class="quiz-btn" onclick="answer(this,'correct')">Crab</button>
+        <button class="quiz-btn" onclick="answer(this,'wrong')">Octopus</button>
+        <button class="quiz-btn" onclick="answer(this,'wrong')">Lobster</button>
+      </div>
+    </div>
+
+    <div class="quiz-q" id="q4">
+      <p>4. How old was Auli'i Cravalho when she was cast as Moana?</p>
+      <div class="quiz-options">
+        <button class="quiz-btn" onclick="answer(this,'wrong')">16</button>
+        <button class="quiz-btn" onclick="answer(this,'wrong')">18</button>
+        <button class="quiz-btn" onclick="answer(this,'correct')">14</button>
+        <button class="quiz-btn" onclick="answer(this,'wrong')">12</button>
+      </div>
+    </div>
+
+    <div class="quiz-q" id="q5">
+      <p>5. What does "Moana" mean in Hawaiian?</p>
+      <div class="quiz-options">
+        <button class="quiz-btn" onclick="answer(this,'wrong')">Star</button>
+        <button class="quiz-btn" onclick="answer(this,'correct')">Ocean</button>
+        <button class="quiz-btn" onclick="answer(this,'wrong')">Wind</button>
+        <button class="quiz-btn" onclick="answer(this,'wrong')">Sky</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WHY MOANA IS THE BEST DISNEY PRINCESS -->
+<section>
+  <div class="card">
+    <h2 class="section-title">👑 Why Moana is the Best Disney Princess</h2>
+    <div class="facts-grid">
+      <div class="fact-card">
+        <h3>No Prince Needed</h3>
+        <p>Moana saves the world herself. No love interest, no rescue. Just pure awesomeness. 💪</p>
+      </div>
+      <div class="fact-card">
+        <h3>She Never Gives Up</h3>
+        <p>She fails. She falls. She gets back in the boat. Every. Single. Time. 🚣</p>
+      </div>
+      <div class="fact-card">
+        <h3>She Knows Who She Is</h3>
+        <p>"I am Moana of Motunui." That line hits different every time. 🌊</p>
+      </div>
+      <div class="fact-card">
+        <h3>She's Curious</h3>
+        <p>The ocean called her because she was brave enough to answer. 🌊</p>
+      </div>
+      <div class="fact-card">
+        <h3>She Leads with Empathy</h3>
+        <p>She sees the good in Te Kā when nobody else could. That's real strength. 🌺</p>
+      </div>
+      <div class="fact-card">
+        <h3>Representation</h3>
+        <p>First Disney princess from Polynesia — a whole culture finally got to see themselves on screen. 🌍</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Made with 💙 for <span>Zayna</span> — the girl the ocean calls to 🌊</p>
+  <p style="margin-top:8px;font-size:0.8rem;opacity:0.6;">Disney's Moana is © The Walt Disney Company. This is a fan page.</p>
+</footer>
+
+<script>
+  function answer(btn, result) {
+    const group = btn.closest('.quiz-options');
+    if (group.querySelector('.correct, .wrong[disabled]')) return;
+    Array.from(group.querySelectorAll('.quiz-btn')).forEach(b => b.disabled = true);
+    btn.classList.add(result);
+    if (result === 'correct') {
+      setTimeout(() => { btn.textContent = btn.textContent + ' ✅ You got it!'; }, 100);
+    } else {
+      setTimeout(() => { btn.textContent = btn.textContent + ' ❌'; }, 100);
+    }
+  }
+</script>
+
+</body>
+</html>
